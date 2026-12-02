@@ -1,0 +1,10 @@
+{
+  "HostName": "YOUR-HOST-PC",
+  "BaseName": "WinVM",
+  "OriginGuestName": "WinVM-99",
+  "ChannelShareName": "VMChannel",
+  "MappedShares": [],
+  "EnableParsecAutoLogin": true,
+  "EnableSteamSync": true,
+  "SteamSourceDir": "Z:\\Steam"
+}

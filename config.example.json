@@ -1,0 +1,27 @@
+{
+  "BaseName": "WinVM",
+  "VhdxDir": "VMs",
+  "OriginVhdxName": "WinVMOrigin.vhdx",
+  "TemplateVhdxName": "WinVMTemplate.vhdx",
+  "DisksDirName": "WinVMDisks",
+  "ChannelDir": "VMChannel",
+  "ChannelShareName": "VMChannel",
+  "AdditionalShares": [],
+  "DefaultSwitch": "Default Switch",
+  "DefaultCpuCount": 4,
+  "DefaultCpuMax": 25,
+  "DefaultCpuReserve": 10,
+  "DefaultMemoryMB": 4096,
+  "DefaultResolutionX": 1920,
+  "DefaultResolutionY": 1080,
+  "MacPrefix": "02-15-5D-00",
+  "LowMmioBytes": 1073741824,
+  "HighMmioBytes": 34359738368,
+  "Guest": {
+    "HostName": "",
+    "OriginGuestName": "WinVM-99",
+    "EnableParsecAutoLogin": true,
+    "EnableSteamSync": true,
+    "SteamSourceDir": "Z:\\Steam"
+  }
+}
