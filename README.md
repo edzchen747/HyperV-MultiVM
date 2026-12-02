@@ -2,6 +2,8 @@
 
 A zero-dependency PowerShell 7 interactive Terminal UI (TUI) and guest automation suite for running multiple **GPU-Partitioned (GPU-P) Windows Hyper-V VMs** from a single master image — complete with parallel provisioning, differencing-disk template rebuilds, automated NVIDIA guest driver staging, Parsec login monitoring, and zero-duplication host Steam library sharing.
 
+![HyperV-MultiVM TUI](docs/tui-screenshot.png)
+
 ---
 
 ## Features
