@@ -1,12 +1,18 @@
 # HyperV-MultiVM
 
-A zero-dependency PowerShell 7 interactive Terminal UI (TUI) and guest automation suite for running multiple **GPU-Partitioned (GPU-P) Windows Hyper-V VMs** from a single master image — complete with parallel provisioning, differencing-disk template rebuilds, automated NVIDIA guest driver staging, Parsec login monitoring, and zero-duplication host Steam library sharing.
+A zero-dependency PowerShell 7 interactive Terminal UI (TUI) and guest automation suite for running multiple **GPU-Partitioned (GPU-P) Windows Hyper-V VMs** from a single master image. VMs are **highly configurable** out of the box — automatically installing **Steam** and **Parsec**, auto-signing into **Parsec** on boot, sharing your host Steam library with zero game duplication, and scaling via parallel provisioning, differencing-disk rebuilds, and automated NVIDIA guest driver staging.
 
 ![HyperV-MultiVM TUI](docs/tui-screenshot.png)
 
 ---
 
 ## Features
+
+### Highly Configurable Guest Automation (`VMChannel/MultiVMSetup/`)
+- **Automated Parsec Install & Auto-Login**: `Setup-OriginVM.ps1` auto-installs **Parsec** and **AutoHotkey v2** via `winget`, and every clone automatically signs into Parsec using `VMChannel\.env` (with optional per-VM credential overrides) and watches `parsec_login.trigger` for instant retries after email approval.
+- **Automated Steam Install & Zero-Duplication Library Sharing**: Syncs static host Steam client binaries via symlinks (with automatic `winget` install fallback) and mounts your read-only host game library (`steamapps\common`, `workshop`) through a local writable shadow library (`C:\SteamHostLibrary`), saving tens of GBs per VM.
+- **Self-Updating via SMB**: `bootstrap.ps1` mirrors `\\<Host>\VMChannel\MultiVMSetup` on every logon — customize or add your own guest setup steps once on the host without rebuilding VMs.
+- **Automatic Clone Identity**: Renames fresh clones to `<BaseName>-<LastMACByteHex>` on first boot, maps configured guest SMB shares, tunes Windows visual effects for performance, and clears cloned Parsec sessions (`user.bin`).
 
 ### Host TUI (`VM-Manager.ps1`)
 - **Zero-dependency PowerShell 7 TUI** with mouse click/hover/wheel + keyboard navigation and floating popups.
@@ -15,12 +21,6 @@ A zero-dependency PowerShell 7 interactive Terminal UI (TUI) and guest automatio
 - **GPU-P & NVIDIA Driver Staging**: Configure Hyper-V GPU-P adapters (`LowMmio` / `HighMmio`) and automatically stage the latest host NVIDIA driver into your Origin or offline VM VHDX.
 - **Live Parsec Alerting**: Polls `VMChannel\*.waiting` and flashes a red `⚠ Parsec` indicator when a VM needs email IP approval; trigger retries across waiting VMs directly from the TUI (`[L] Parsec Login`).
 - **Instant Host Wi-Fi Tuning**: Automatically optimizes host Wi-Fi adapter settings for low-latency Parsec streaming on launch and restores defaults on exit.
-
-### Guest Automation (`VMChannel/MultiVMSetup/`)
-- **Automatic Clone Identity**: Renames fresh clones to `<BaseName>-<LastMACByteHex>` on first boot and clears cloned Parsec sessions (`user.bin`).
-- **Self-Updating via SMB**: `bootstrap.ps1` mirrors `\\<Host>\VMChannel\MultiVMSetup` on every logon — update guest scripts once on the host without rebuilding VMs.
-- **Zero-Duplication Steam Sharing**: Symlinks static host Steam client binaries and read-only game libraries (`steamapps\common`, `workshop`) into a lightweight writable shadow library (`C:\SteamHostLibrary`), saving tens of GBs per VM.
-- **Automated Parsec Sign-In**: Signs into Parsec using `VMChannel\.env` (with optional per-VM credential overrides) and watches `parsec_login.trigger` for instant retries after email approval.
 
 ---
 
